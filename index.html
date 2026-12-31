@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Surbhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b0e1a;
+      --bg-mid: #16182c;
+      --bg-warm: #241b2f;
+      --gold: #f5c97a;
+      --amber: #e8a566;
+      --rose: #f2b5c4;
+      --text-main: #f7f2ea;
+      --text-muted: rgba(247, 242, 234, 0.72);
+      --glass: rgba(255, 248, 238, 0.06);
+      --glass-border: rgba(245, 201, 122, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(ellipse at 20% 0%, #2b1f3a 0%, #14172b 45%, #090c17 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Fullscreen Starry Canvas with Moving Meteors */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px 0;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.1rem;
+      font-weight: 600;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #fff6e5 0%, #f5c97a 55%, #e8a566 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 340px;
+      margin-bottom: 28px;
+    }
+
+    .hero-photo-frame {
+      width: 210px;
+      height: 250px;
+      border-radius: 110px 110px 28px 28px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 201, 122, 0.45);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 36px rgba(245, 201, 122, 0.16);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #f5c97a 0%, #df9457 100%);
+      color: #16111e;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(232, 165, 102, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 52px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.05rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #fff6e8;
+    }
+
+    .section-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    /* Interactive Reveal Cards (Our Story) */
+    .story-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .reveal-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: border-color 0.3s ease, background 0.3s ease, transform 0.2s ease;
+    }
+
+    .reveal-card:active {
+      transform: scale(0.985);
+    }
+
+    .reveal-card.open {
+      background: rgba(245, 201, 122, 0.08);
+      border-color: rgba(245, 201, 122, 0.5);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-step {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: #fff5e6;
+    }
+
+    .card-toggle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 201, 122, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .reveal-card.open .card-toggle {
+      transform: rotate(45deg);
+    }
+
+    .card-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease, opacity 0.35s ease, margin-top 0.35s ease;
+      opacity: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .reveal-card.open .card-body {
+      max-height: 500px;
+      opacity: 1;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .quote-inline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-top: 10px;
+      display: block;
+      line-height: 1.45;
+    }
+
+    /* Shayari Interactive Deck */
+    .shayari-card {
+      background: linear-gradient(160deg, rgba(255, 245, 232, 0.08) 0%, rgba(28, 22, 42, 0.65) 100%);
+      border: 1px solid rgba(245, 201, 122, 0.28);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .shayari-badge {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .shayari-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: #fff6ea;
+      white-space: pre-line;
+      min-height: 120px;
+      transition: opacity 0.25s ease;
+    }
+
+    .shayari-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 201, 122, 0.3);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost:active {
+      background: rgba(245, 201, 122, 0.18);
+    }
+
+    .shayari-counter {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Photo Constellation Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .polaroid {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      background: #14172b;
+      border: 1px solid rgba(245, 201, 122, 0.2);
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid:active img {
+      transform: scale(1.04);
+    }
+
+    .polaroid-tag {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 10px 8px;
+      background: linear-gradient(transparent, rgba(9, 12, 23, 0.85));
+      font-size: 0.72rem;
+      color: #f7f2ea;
+      letter-spacing: 0.03em;
+    }
+
+    /* Honest Promise Envelope */
+    .envelope-box {
+      background: linear-gradient(145deg, rgba(245, 201, 122, 0.1) 0%, rgba(36, 27, 47, 0.75) 100%);
+      border: 1px solid rgba(245, 201, 122, 0.42);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .envelope-hidden {
+      display: none;
+      text-align: left;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(245, 201, 122, 0.25);
+      font-size: 0.93rem;
+      color: rgba(247, 242, 234, 0.88);
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .envelope-hidden.show {
+      display: block;
+    }
+
+    .envelope-hidden p + p {
+      margin-top: 12px;
+    }
+
+    .signature {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--gold);
+      text-align: right;
+      margin-top: 18px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      font-size: 0.78rem;
+      color: rgba(247, 242, 234, 0.5);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(7, 9, 18, 0.94);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 18px;
+      border: 1px solid rgba(245, 201, 122, 0.35);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold);
+      text-align: center;
+      margin-top: 16px;
+      max-width: 340px;
+    }
+
+    .lightbox-close {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(245, 201, 122, 0.4);
+      color: var(--text-main);
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas"></canvas>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">Tehri To Forever • 31 Dec 2026</div>
+      <h1>Happy New Year 2027, Surbhi</h1>
+      <p class="hero-sub">
+        A small corner under the stars—built with our moments, my words, and everything I want to carry into 2027 with you.
+      </p>
+      <div class="hero-photo-frame">
+        <img src="1000212451.jpg" alt="Surbhi" />
+      </div>
+      <a href="#story" class="btn-primary">Begin Our Night ✨</a>
+    </section>
+
+    <!-- Story Reveal Cards -->
+    <section id="story" class="section">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Tap to Reveal</h2>
+      <p class="section-hint">Click each starlit card below to open a chapter.</p>
+
+      <div class="story-stack">
+        <div class="reveal-card" onclick="this.classList.toggle('open')">
+          <div class="card-header">
+            <div>
+              <span class="card-step">Chapter 01</span>
+              <div class="card-title">3rd Year — The First Glance</div>
+            </div>
+            <div class="card-toggle">+</div>
+          </div>
+          <div class="card-body">
+            I still remember seeing you back in 3rd year and wanting to walk up and talk to you. Life and a hundred quiet reasons held me back then—until I finally decided I couldn't live with the guilt of never asking. Approaching you is still the best decision I ever made.
+            <span class="quote-inline">"Tumhe banaya hai usne; ye kaafi nhi tha kya..."</span>
+          </div>
+        </div>
+
+        <div class="reveal-card" onclick="this.classList.toggle('open')">
+          <div class="card-header">
+            <div>
+              <span class="card-step">Chapter 02</span>
+              <div class="card-title">Kartik Swami Temple Trip</div>
+            </div>
+            <div class="card-toggle">+</div>
+          </div>
+          <div class="card-body">
+            Those 4–5 days on the way to Kartik Swami showed me everything I ever needed to know about you. When our car got damaged and we were stuck, you didn't leave my side for even a single second. You stayed steady, calm, and right there with me through all of it.
+            <span class="quote-inline">"Ynu to guzaar lnu safar akela, koi sangam mile to prayagraj ho jaun."</span>
+          </div>
+        </div>
+
+        <div class="reveal-card" onclick="this.classList.toggle('open')">
+          <div class="card-header">
+            <div>
+              <span class="card-step">Chapter 03</span>
+              <div class="card-title">Your Comfort Is My Priority</div>
+            </div>
+            <div class="card-toggle">+</div>
+          </div>
+          <div class="card-body">
+            Whenever you are with me, my only real concern is that you feel safe, cared for, and never weighed down by worry or negativity. From the hill roads of Tehri to every chaotic day ahead, I just want to be your calm.
+            <span class="quote-inline">"Acha lagta hai tumhare saath bitaya hua har lamha..."</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Shayari Deck -->
+    <section id="shayari" class="section">
+      <div class="section-label">Words For You</div>
+      <h2 class="section-title">7 Shayaris From My Heart</h2>
+      <p class="section-hint">Tap Previous or Next to read every piece I wrote for you.</p>
+
+      <div class="shayari-card">
+        <span class="shayari-badge" id="shayari-badge">Shayari 1 of 7</span>
+        <div class="shayari-text" id="shayari-text"></div>
+        <div class="shayari-controls">
+          <button class="btn-ghost" onclick="changeShayari(-1)">← Prev</button>
+          <span class="shayari-counter" id="shayari-counter">1 / 7</span>
+          <button class="btn-ghost" onclick="changeShayari(1)">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Candid Photo Gallery -->
+    <section id="gallery" class="section">
+      <div class="section-label">Under The Stars</div>
+      <h2 class="section-title">Every Mood of You</h2>
+      <p class="section-hint">Tap any photo to open it with a line written for you.</p>
+
+      <div class="photo-grid" id="photo-grid"></div>
+    </section>
+
+    <!-- Honest Promise / Open Envelope -->
+    <section id="promise" class="section">
+      <div class="section-label">One Honest Request</div>
+      <h2 class="section-title">Before 2027 Begins</h2>
+      <p class="section-hint">Tap the button to open the letter I've been meaning to tell you.</p>
+
+      <div class="envelope-box">
+        <button class="btn-primary" id="open-letter-btn" onclick="openLetter()">Open My Letter ✉️</button>
+        <div class="envelope-hidden" id="letter-content">
+          <p>Surbhi,</p>
+          <p>
+            I know there must have been moments when something about me felt weird, frustrating, or hurt you—and you chose to stay quiet because you never wanted to make me feel bad or think negatively about myself or about us.
+          </p>
+          <p>
+            I truly appreciate how gently you protect my heart. But going into 2027, my one honest request is this: <strong>never hold back with me.</strong> If anything ever bothers you or feels off, come right to me and tell me directly. We can handle anything together when it's out in the open.
+          </p>
+          <p>
+            Happy New Year 2027. Thank you for being my constant support, my favorite laugh, and my peace.
+          </p>
+          <div class="signature">— Always yours, Lakshya</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with love by Lakshya for Surbhi • New Year 2027 ✨
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <img id="lightbox-img" src="" alt="Surbhi" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <button class="lightbox-close" onclick="closeLightbox(event, true)">Close</button>
+  </div>
+
+  <script>
+    // 1. Shayari Deck Data
+    const shayaris = [
+      `Kaid hoker ke uski aankhon mein kuch is tarha azaad ho jaun
+Ho deedar uske paani se bhete ru-wno ka, to mein koi ganga ghaat ho jaun
+
+Agar wo chaand ho is sitaron ke jahan mein, to mein tanha raat ho jaun
+Wo agar lams-e-kaf ka de ehsaas to mein ek akela sarfaraz ho jaun
+
+Ynu to guzaar lnu safar akela, koi sangam mile to prayagraj ho jaun
+Agar wo maange zara zarre zarre se, to khwahishno ka 'kaash' ho jaun
+Haqeeqat nhi, agar sapna hi sahi, wo ho to zinda laash ho jaun.`,
+
+      `Baatno se, aksar banti koi baat nhi
+Hui kai dafaa tumse, puri fir bhi koi baat nhi
+Kuch karni hain, hazaar hain koi, ek baat nhi
+Jo kuch bhi h rehguzar-e-khayal me, likh deta hnu, khene ko koi baat nhi,
+Kya muzhe karni nhi aati ya mere pass koi baat nhi
+Fir bhi, ijaazat ho to ek baat kahnu..?
+...wooo....; chordo khair koi baat nhi...`,
+
+      `Ab puchti h wo waqfa waqfa haal, murdno ki sahaliyat nhi jaanti.
+Ban ke dariya puchti h tishnagi, par mera inkaar-e-nutq nhi jaanti.
+Mere sapno mein to aati h, mere khwaab nhi jaanti,
+Rheti to h Dil mein mere, par dil ka haal nhi jaanti,
+Wo padhti h jo naqshta hnu, par mera sukut nhi jaanti.
+Wo kusuoof si aakhein liye firti h, unka khasara nhi jaanti
+Wo azm se to waaqif h mere, daleel nhi jaanti
+Wo tajzia karti h meri salasat ko, meri paheli nhi jaanti
+Mein use itna jaanta hnu, wo itna bhi nhi jaanti.`,
+
+      `Kya lagta hai tumhe... wo waqif nhi tha kya,
+
+Kya lagta hai tumhe, ye jahnaa bnate waqt wo, waqif nhi tha kya...
+Aur kya jaroorat thi ye jharne, ye pahaad, ye nadi, ye chaand sitaron ki,
+Tumhe banaya hai usne;.... ye kaafi nhi tha kya?`,
+
+      `Arrre yrrr tum chaand, tum roshni, tum nadi, tum pahaad,
+tum kya misaal liye firti ho...
+Ek to tum itni khubsurat,
+upar se til wale gaal liye firti ho.`,
+
+      `Acha lagta h andheri raaton mein ghumana,
+wo tumhari baho mein lipat ke so jana,
+karke tumko khud ka ek sirf tumhara ho jana, acha lagta h.
+
+Tumhare jism ka suroor, aakhon ka noor, tumhara khud pe guroor,
+wo kaan ki baali, muh par gaali aur photo saree wali,
+tumhara sab kuch.... acha lagta h.
+
+Acha lagta h, tumhare saath bitaya hua har lamha,
+wo beeta hua pal, aane wala kal...`,
+
+      `Tere rukhsaar ki tabish se sharmaaye aftab
+Har ek ada mein teri koi kehkashan si h
+Hairat-zada hai khud bhi aaina tujhe dekh kar
+Yeh husn hai ya koi khuda ki zubaan si hai....`
+    ];
+
+    let currentShayari = 0;
+    const badgeEl = document.getElementById('shayari-badge');
+    const textEl = document.getElementById('shayari-text');
+    const counterEl = document.getElementById('shayari-counter');
+
+    function renderShayari() {
+      textEl.style.opacity = 0;
+      setTimeout(() => {
+        badgeEl.textContent = `Shayari ${currentShayari + 1} of ${shayaris.length}`;
+        textEl.textContent = shayaris[currentShayari];
+        counterEl.textContent = `${currentShayari + 1} / ${shayaris.length}`;
+        textEl.style.opacity = 1;
+      }, 160);
+    }
+
+    function changeShayari(dir) {
+      currentShayari = (currentShayari + dir + shayaris.length) % shayaris.length;
+      renderShayari();
+    }
+    renderShayari();
+
+    // 2. Photo Constellation Gallery
+    const photos = [
+      { src: '1000212453.jpg', tag: 'Til wale gaal', cap: 'Ek to tum itni khubsurat, upar se til wale gaal liye firti ho.' },
+      { src: '1000212452.jpg', tag: 'Shy smile', cap: 'Hairat-zada hai khud bhi aaina tujhe dekh kar...' },
+      { src: '1000212466.jpg', tag: 'Pure laughter', cap: 'Tumhara wo hasta chehra — sabse pyaara lagta hai.' },
+      { src: '1000212455.jpg', tag: 'Daydreamer', cap: 'Har ek ada mein teri koi kehkashan si hai.' },
+      { src: '1000212464.jpg', tag: 'Chaotic joy', cap: 'Wo beeta hua pal, aane wala kal — sab acha lagta hai.' },
+      { src: '1000212462.jpg', tag: 'Peekaboo', cap: 'Kaid hoker ke uski aankhon mein kuch is tarha azaad ho jaun.' },
+      { src: '1000212454.jpg', tag: 'That look', cap: 'Acha lagta hai tumhara khud pe guroor.' },
+      { src: '1000212468.jpg', tag: 'Soft warmth', cap: 'Karke tumko khud ka, ek sirf tumhara ho jana.' },
+      { src: '1000212457.jpg', tag: 'Sunshine', cap: 'Tere rukhsaar ki tabish se sharmaaye aftab.' },
+      { src: '1000212460.jpg', tag: 'Playful', cap: 'Aur kya jaroorat thi ye chaand sitaron ki...' },
+      { src: '1000212461.jpg', tag: 'Cozy mood', cap: 'Tumhe banaya hai usne; ye kaafi nhi tha kya?' },
+      { src: '1000212465.jpg', tag: 'Forever real', cap: 'Meri duniya ki sabse khoobsurat paheli.' }
+    ];
+
+    const gridEl = document.getElementById('photo-grid');
+    photos.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'polaroid';
+      div.innerHTML = `<img src="${p.src}" loading="lazy" alt="${p.tag}" /><div class="polaroid-tag">${p.tag}</div>`;
+      div.onclick = () => openLightbox(p.src, p.cap);
+      gridEl.appendChild(div);
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, cap) {
+      lbImg.src = src;
+      lbCap.textContent = cap;
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox(e, force) {
+      if (force || e.target === lightbox) {
+        lightbox.classList.remove('open');
+      }
+    }
+
+    // 3. Open Honest Letter
+    function openLetter() {
+      document.getElementById('letter-content').classList.add('show');
+      document.getElementById('open-letter-btn').style.display = 'none';
+    }
+
+    // 4. Warm Starry Midnight Canvas with Moving Meteors
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let stars = [];
+    let meteors = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function initStars() {
+      stars = [];
+      const count = Math.min(130, Math.floor((width * height) / 4500));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.5 + 0.3,
+          alpha: Math.random() * 0.8 + 0.2,
+          delta: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          warm: Math.random() < 0.35
+        });
+      }
+    }
+    initStars();
+
+    function spawnMeteor() {
+      meteors.push({
+        x: Math.random() * width * 1.15,
+        y: Math.random() * height * 0.35 - 40,
+        len: Math.random() * 90 + 60,
+        speed: Math.random() * 7 + 5.5,
+        angle: Math.PI / 4 + (Math.random() * 0.14 - 0.07),
+        alpha: 1
+      });
+    }
+
+    setInterval(() => {
+      if (meteors.length < 3 && Math.random() < 0.78) {
+        spawnMeteor();
+      }
+    }, 1700);
+    spawnMeteor();
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw Twinkling Stars
+      for (const s of stars) {
+        s.alpha += s.delta;
+        if (s.alpha <= 0.15 || s.alpha >= 1) s.delta *= -1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.warm
+          ? `rgba(245, 201, 122, ${s.alpha})`
+          : `rgba(255, 248, 236, ${s.alpha})`;
+        ctx.fill();
+      }
+
+      // Draw Shooting Meteors
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        const dx = -Math.cos(m.angle) * m.len;
+        const dy = Math.sin(m.angle) * m.len;
+
+        const grad = ctx.createLinearGradient(m.x, m.y, m.x - dx, m.y - dy);
+        grad.addColorStop(0, `rgba(255, 235, 190, ${m.alpha})`);
+        grad.addColorStop(0.35, `rgba(245, 190, 115, ${m.alpha * 0.55})`);
+        grad.addColorStop(1, 'rgba(245, 190, 115, 0)');
+
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - dx, m.y - dy);
+        ctx.stroke();
+
+        // Glowing meteor head
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 248, 224, ${m.alpha})`;
+        ctx.fill();
+
+        m.x -= Math.cos(m.angle) * m.speed;
+        m.y += Math.sin(m.angle) * m.speed;
+        m.alpha -= 0.011;
+
+        if (m.alpha <= 0 || m.x < -120 || m.y > height + 120) {
+          meteors.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
