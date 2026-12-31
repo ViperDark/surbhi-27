@@ -41,7 +41,6 @@
       line-height: 1.65;
     }
 
-    /* Fullscreen Starry Canvas with Moving Meteors */
     #sky-canvas {
       position: fixed;
       inset: 0;
@@ -60,7 +59,6 @@
       padding: 28px 20px 80px;
     }
 
-    /* Hero Section */
     .hero {
       min-height: 92vh;
       display: flex;
@@ -138,7 +136,6 @@
       transform: scale(0.96);
     }
 
-    /* Section Headings */
     .section {
       margin-top: 52px;
     }
@@ -168,7 +165,6 @@
       margin-bottom: 22px;
     }
 
-    /* Interactive Reveal Cards (Our Story) */
     .story-stack {
       display: flex;
       flex-direction: column;
@@ -263,7 +259,6 @@
       line-height: 1.45;
     }
 
-    /* Shayari Interactive Deck */
     .shayari-card {
       background: linear-gradient(160deg, rgba(255, 245, 232, 0.08) 0%, rgba(28, 22, 42, 0.65) 100%);
       border: 1px solid rgba(245, 201, 122, 0.28);
@@ -322,7 +317,6 @@
       color: var(--text-muted);
     }
 
-    /* Photo Constellation Grid */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -364,7 +358,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* Honest Promise Envelope */
     .envelope-box {
       background: linear-gradient(145deg, rgba(245, 201, 122, 0.1) 0%, rgba(36, 27, 47, 0.75) 100%);
       border: 1px solid rgba(245, 201, 122, 0.42);
@@ -403,7 +396,6 @@
       margin-top: 18px;
     }
 
-    /* Footer */
     footer {
       text-align: center;
       margin-top: 56px;
@@ -411,7 +403,6 @@
       color: rgba(247, 242, 234, 0.5);
     }
 
-    /* Lightbox Modal */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -469,7 +460,6 @@
   <canvas id="sky-canvas"></canvas>
 
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
       <div class="eyebrow">Tehri To Forever • 31 Dec 2026</div>
       <h1>Happy New Year 2027, Surbhi</h1>
@@ -477,12 +467,11 @@
         A small corner under the stars—built with our moments, my words, and everything I want to carry into 2027 with you.
       </p>
       <div class="hero-photo-frame">
-        <img src="1000212451.jpg" alt="Surbhi" />
+        <img src="IMG_20261231_154504.jpg" alt="Surbhi" />
       </div>
       <a href="#story" class="btn-primary">Begin Our Night ✨</a>
     </section>
 
-    <!-- Story Reveal Cards -->
     <section id="story" class="section">
       <div class="section-label">Our Story</div>
       <h2 class="section-title">Tap to Reveal</h2>
@@ -533,7 +522,6 @@
       </div>
     </section>
 
-    <!-- Interactive Shayari Deck -->
     <section id="shayari" class="section">
       <div class="section-label">Words For You</div>
       <h2 class="section-title">7 Shayaris From My Heart</h2>
@@ -550,7 +538,6 @@
       </div>
     </section>
 
-    <!-- Candid Photo Gallery -->
     <section id="gallery" class="section">
       <div class="section-label">Under The Stars</div>
       <h2 class="section-title">Every Mood of You</h2>
@@ -559,7 +546,6 @@
       <div class="photo-grid" id="photo-grid"></div>
     </section>
 
-    <!-- Honest Promise / Open Envelope -->
     <section id="promise" class="section">
       <div class="section-label">One Honest Request</div>
       <h2 class="section-title">Before 2027 Begins</h2>
@@ -588,7 +574,6 @@
     </footer>
   </main>
 
-  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <img id="lightbox-img" src="" alt="Surbhi" />
     <div class="lightbox-caption" id="lightbox-caption"></div>
@@ -596,7 +581,6 @@
   </div>
 
   <script>
-    // 1. Shayari Deck Data
     const shayaris = [
       `Kaid hoker ke uski aankhon mein kuch is tarha azaad ho jaun
 Ho deedar uske paani se bhete ru-wno ka, to mein koi ganga ghaat ho jaun
@@ -675,20 +659,19 @@ Yeh husn hai ya koi khuda ki zubaan si hai....`
     }
     renderShayari();
 
-    // 2. Photo Constellation Gallery
     const photos = [
-      { src: '1000212453.jpg', tag: 'Til wale gaal', cap: 'Ek to tum itni khubsurat, upar se til wale gaal liye firti ho.' },
-      { src: '1000212452.jpg', tag: 'Shy smile', cap: 'Hairat-zada hai khud bhi aaina tujhe dekh kar...' },
-      { src: '1000212466.jpg', tag: 'Pure laughter', cap: 'Tumhara wo hasta chehra — sabse pyaara lagta hai.' },
-      { src: '1000212455.jpg', tag: 'Daydreamer', cap: 'Har ek ada mein teri koi kehkashan si hai.' },
-      { src: '1000212464.jpg', tag: 'Chaotic joy', cap: 'Wo beeta hua pal, aane wala kal — sab acha lagta hai.' },
-      { src: '1000212462.jpg', tag: 'Peekaboo', cap: 'Kaid hoker ke uski aankhon mein kuch is tarha azaad ho jaun.' },
-      { src: '1000212454.jpg', tag: 'That look', cap: 'Acha lagta hai tumhara khud pe guroor.' },
-      { src: '1000212468.jpg', tag: 'Soft warmth', cap: 'Karke tumko khud ka, ek sirf tumhara ho jana.' },
-      { src: '1000212457.jpg', tag: 'Sunshine', cap: 'Tere rukhsaar ki tabish se sharmaaye aftab.' },
-      { src: '1000212460.jpg', tag: 'Playful', cap: 'Aur kya jaroorat thi ye chaand sitaron ki...' },
-      { src: '1000212461.jpg', tag: 'Cozy mood', cap: 'Tumhe banaya hai usne; ye kaafi nhi tha kya?' },
-      { src: '1000212465.jpg', tag: 'Forever real', cap: 'Meri duniya ki sabse khoobsurat paheli.' }
+      { src: 'IMG_20261231_154520.jpg', tag: 'Til wale gaal', cap: 'Ek to tum itni khubsurat, upar se til wale gaal liye firti ho.' },
+      { src: 'IMG_20261231_154539.jpg', tag: 'Shy smile', cap: 'Hairat-zada hai khud bhi aaina tujhe dekh kar...' },
+      { src: 'IMG_20261231_154620.jpg', tag: 'Pure laughter', cap: 'Tumhara wo hasta chehra — sabse pyaara lagta hai.' },
+      { src: 'IMG_20261231_154636.jpg', tag: 'Daydreamer', cap: 'Har ek ada mein teri koi kehkashan si hai.' },
+      { src: 'IMG_20261231_154701.jpg', tag: 'Chaotic joy', cap: 'Wo beeta hua pal, aane wala kal — sab acha lagta hai.' },
+      { src: 'IMG_20261231_154733.jpg', tag: 'Peekaboo', cap: 'Kaid hoker ke uski aankhon mein kuch is tarha azaad ho jaun.' },
+      { src: 'IMG_20261231_154747.jpg', tag: 'That look', cap: 'Acha lagta hai tumhara khud pe guroor.' },
+      { src: 'IMG_20261231_154957.jpg', tag: 'Soft warmth', cap: 'Karke tumko khud ka, ek sirf tumhara ho jana.' },
+      { src: 'IMG_20261215_162933.jpg', tag: 'Sunshine', cap: 'Tere rukhsaar ki tabish se sharmaaye aftab.' },
+      { src: 'IMG_20261215_162955.jpg', tag: 'Playful', cap: 'Aur kya jaroorat thi ye chaand sitaron ki...' },
+      { src: 'IMG_20261215_163030.jpg', tag: 'Cozy mood', cap: 'Tumhe banaya hai usne; ye kaafi nhi tha kya?' },
+      { src: 'IMG_20261215_163051.jpg', tag: 'Forever real', cap: 'Meri duniya ki sabse khoobsurat paheli.' }
     ];
 
     const gridEl = document.getElementById('photo-grid');
@@ -716,13 +699,11 @@ Yeh husn hai ya koi khuda ki zubaan si hai....`
       }
     }
 
-    // 3. Open Honest Letter
     function openLetter() {
       document.getElementById('letter-content').classList.add('show');
       document.getElementById('open-letter-btn').style.display = 'none';
     }
 
-    // 4. Warm Starry Midnight Canvas with Moving Meteors
     const canvas = document.getElementById('sky-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
@@ -773,7 +754,6 @@ Yeh husn hai ya koi khuda ki zubaan si hai....`
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Draw Twinkling Stars
       for (const s of stars) {
         s.alpha += s.delta;
         if (s.alpha <= 0.15 || s.alpha >= 1) s.delta *= -1;
@@ -785,7 +765,6 @@ Yeh husn hai ya koi khuda ki zubaan si hai....`
         ctx.fill();
       }
 
-      // Draw Shooting Meteors
       for (let i = meteors.length - 1; i >= 0; i--) {
         const m = meteors[i];
         const dx = -Math.cos(m.angle) * m.len;
@@ -804,7 +783,6 @@ Yeh husn hai ya koi khuda ki zubaan si hai....`
         ctx.lineTo(m.x - dx, m.y - dy);
         ctx.stroke();
 
-        // Glowing meteor head
         ctx.beginPath();
         ctx.arc(m.x, m.y, 2.2, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255, 248, 224, ${m.alpha})`;
